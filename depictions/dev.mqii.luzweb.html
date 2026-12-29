@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuzWeb — navegador remoto para iOS 6</title>
+<style>
+body{font-family:-apple-system,Helvetica,Arial,sans-serif;background:#181428;color:#f5f4fc;margin:0;padding:16px}
+.card{background:#2c2648;border-radius:12px;padding:16px;margin:0 auto 14px;max-width:640px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#b9b3d9;font-size:14px}
+li{margin:6px 0}a{color:#67e8f9}
+.warn{background:#3a2f14;border:1px solid #e8cf8a;color:#fdf3d7}
+b.v{color:#c4b5fd}b.c{color:#67e8f9}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>LuzWeb</h1>
+<p class="sub">Versão 1.0 · iOS 6 · navegador virtual remoto para iPod touch 4 (256 MB)</p>
+<p>O motor Chromium moderno roda <b>fora do iPod</b>, num servidor em casa;
+o iPod só mostra os frames da página e manda teus toques e teclado.
+Assim páginas atuais abrem sem estourar os 256 MB:</p>
+<ul>
+<li><b class="v">Pareamento simples:</b> endereço do servidor + código de 6 dígitos.</li>
+<li><b class="c">Barra de endereço com busca</b>, voltar/avançar/recarregar,
+tocar pra clicar, arrastar pra rolar, botão Teclado pra digitar na página.</li>
+<li><b class="v">Leve:</b> um frame JPEG por vez, nada rodando no SpringBoard.</li>
+<li>Guarda <b>só o endereço</b> do servidor; código de pareamento e senhas
+nunca são salvos no iPod.</li>
+</ul>
+</div>
+<div class="card warn">
+<p><b>Avisos honestos:</b> precisa do servidor LuzWeb ligado no mesmo Wi-Fi
+de casa — sem servidor, não navega. Nesta versão a ligação é
+<code>ws://</code> <b>sem TLS</b>: só rede de casa, e tudo que digitas passa
+pelo servidor, por isso não digites senha de banco. Fora de casa exigiria
+túnel/VPS com TLS, o que não é prometido nesta versão.</p>
+</div>
+<div class="card">
+<p class="sub">Feito por mqii e Muse AI · <a href="../">repo mqii-cydia</a></p>
+</div>
+</body>
+</html>

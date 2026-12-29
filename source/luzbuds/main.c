@@ -104,6 +104,13 @@ static void logf_(const char *fmt, ...) {
     log_buf[log_len] = 0;
     if (log_view) objc_msgSend(log_view, sel("setText:"), str(log_buf));
 }
+static void boot_log(const char *msg) {
+    FILE *f;
+    mkdir("/var/mobile/Library/LuzBuds", 0755);
+    f = fopen("/var/mobile/Library/LuzBuds/boot.log", "a");
+    if (!f) f = fopen("/tmp/luzbuds-boot.log", "a");
+    if (f) { fwrite(msg, 1, strlen(msg), f); fclose(f); }
+}
 static void save_log(void) {
     char path[512];
     FILE *f;
@@ -122,7 +129,12 @@ static void save_log(void) {
 static BpStatus g_status;
 static int g_has_status;
 static id g_channel;       /* objeto de canal RFCOMM, se algum abrir */
-static id g_device;
+static id g_device;        /* retido (retain) - listas sao autoreleased */
+static id g_all_devices[32];
+static int g_all_count;
+static id g_candidates[32];
+static int g_candidate_count;
+static int g_pick_index = -1;
 static BpStream g_stream;
 static int g_alerts_on = 1;
 static int g_thresh_hi = 20, g_thresh_lo = 10;
@@ -378,10 +390,62 @@ static id bt_manager(void) {
         return msg((id)mc, "sharedInstance");
     return 0;
 }
-static id find_buds_device(id manager) {
+static id retain_obj(id o) {
+    if (o && responds(o, "retain")) msg(o, "retain");
+    return o;
+}
+static void set_device(id dev) {
+    if (g_device == dev) return;
+    if (dev) retain_obj(dev);
+    if (g_device && responds(g_device, "release")) msg(g_device, "release");
+    g_device = dev;
+}
+/* nome do aparelho por qualquer seletor conhecido */
+static const char *device_name(id dev) {
+    static const char *sels[] = {"name", "deviceName", "displayName",
+                                 "localName", "productName", 0};
+    int i;
+    for (i = 0; sels[i]; i++) {
+        if (responds(dev, sels[i])) {
+            const char *n = utf8(msg(dev, sels[i]));
+            if (n && n[0] && strcmp(n, "(null)") != 0) return n;
+        }
+    }
+    return "?";
+}
+static const char *device_addr(id dev) {
+    static const char *sels[] = {"address", "deviceAddress", "btAddress", 0};
+    int i;
+    for (i = 0; sels[i]; i++) {
+        if (responds(dev, sels[i])) {
+            const char *a = utf8(msg(dev, sels[i]));
+            if (a && a[0] && strcmp(a, "(null)") != 0) return a;
+        }
+    }
+    return "?";
+}
+/* mascara endereco no log exportavel: mantem so o fim */
+static const char *mask_addr(const char *a, char *buf, size_t n) {
+    size_t len;
+    if (!a) a = "?";
+    len = strlen(a);
+    if (len <= 5) { snprintf(buf, n, "%s", a); return buf; }
+    snprintf(buf, n, "**:**:**%s", a + len - 5);
+    return buf;
+}
+static int is_buds_name(const char *name) {
+    return contains_ci(name, "buds") || contains_ci(name, "galaxy") ||
+           contains_ci(name, "sm-r177") || contains_ci(name, "r177") ||
+           contains_ci(name, "samsung");
+}
+/* Varre TODAS as listas, coleta aparelhos crus (sem duplicar), marca
+ * candidatos a Buds e loga resumo fotografavel. Retorna nº de candidatos. */
+static int scan_devices(id manager) {
     static const char *lists[] = {"pairedDevices", "pairedBluetoothDevices",
                                   "connectedDevices", "devices", 0};
     int i;
+    g_all_count = 0;
+    g_candidate_count = 0;
     for (i = 0; lists[i]; i++) {
         id list;
         unsigned long count, j;
@@ -389,39 +453,116 @@ static id find_buds_device(id manager) {
             logf_("%s: seletor ausente\n", lists[i]); continue;
         }
         list = msg(manager, lists[i]);
-        logf_("%s: %s\n", lists[i], describe(list));
-        if (!list || !responds(list, "count")) continue;
+        if (!list || !responds(list, "count")) {
+            logf_("%s: (sem lista)\n", lists[i]); continue;
+        }
         count = (unsigned long)objc_msgSend(list, sel("count"));
+        logf_("%s: %lu aparelho(s)\n", lists[i], count);
         for (j = 0; j < count && j < 30; j++) {
             id dev = objc_msgSend(list, sel("objectAtIndex:"), j);
-            const char *name = responds(dev, "name") ? utf8(msg(dev, "name")) : "?";
-            const char *addr = responds(dev, "address") ? utf8(msg(dev, "address")) : "?";
-            logf_("  [%lu] %s (%s) classe=%s\n", j, name, addr,
-                  dev ? class_getName(object_getClass(dev)) : "?");
-            if (contains_ci(name, "buds") || contains_ci(name, "galaxy"))
-                return dev;
+            const char *name, *addr;
+            char masked[64];
+            int k, dup = 0;
+            if (!dev) continue;
+            name = device_name(dev);
+            addr = device_addr(dev);
+            for (k = 0; k < g_all_count; k++) {
+                if (g_all_devices[k] == dev) { dup = 1; break; }
+                if (strcmp(addr, "?") != 0 &&
+                    strcmp(device_addr(g_all_devices[k]), addr) == 0) {
+                    dup = 1; break;
+                }
+            }
+            logf_("  [%s#%lu] %s (%s)%s\n", lists[i], j, name,
+                  mask_addr(addr, masked, sizeof(masked)),
+                  is_buds_name(name) ? "  <-- candidato Buds" : "");
+            if (dup) continue;
+            if (g_all_count < 32) {
+                g_all_devices[g_all_count++] = retain_obj(dev);
+                if (is_buds_name(name) && g_candidate_count < 32)
+                    g_candidates[g_candidate_count++] = dev;
+            }
         }
+    }
+    logf_("Resumo: %d aparelho(s) no total, %d candidato(s) a Buds.\n",
+          g_all_count, g_candidate_count);
+    return g_candidate_count;
+}
+static id find_buds_device(id manager) {
+    scan_devices(manager);
+    if (g_candidate_count > 0) {
+        g_pick_index = 0;
+        set_device(g_candidates[0]);
+        return g_device;
     }
     return 0;
 }
+/* selecao manual: gira entre candidatos (ou todos, se nome for custom) */
+static void pick_next_device(void) {
+    int pool = g_candidate_count ? g_candidate_count : g_all_count;
+    id dev;
+    char buf[160], masked[64];
+    if (pool == 0) {
+        logf_("Trocar fone: nenhum aparelho na lista. Rode Diagnosticar "
+              "com Bluetooth ligado e Buds pareado.\n");
+        if (status_label) objc_msgSend(status_label, sel("setText:"),
+            str("Nenhum aparelho encontrado — pareie nos Ajustes > Bluetooth"));
+        save_log(); return;
+    }
+    g_pick_index = (g_pick_index + 1) % pool;
+    dev = g_candidate_count ? g_candidates[g_pick_index]
+                            : g_all_devices[g_pick_index];
+    set_device(dev);
+    snprintf(buf, sizeof(buf), "Fone escolhido %d/%d: %s (%s)",
+             g_pick_index + 1, pool, device_name(dev),
+             mask_addr(device_addr(dev), masked, sizeof(masked)));
+    logf_("%s\n", buf);
+    if (status_label)
+        objc_msgSend(status_label, sel("setText:"), str(buf));
+    save_log();
+}
 static void run_diagnostic(void) {
     id manager;
-    logf_("\n=== LuzBuds v2 diagnostico ===\n");
+    logf_("\n=== LuzBuds v2.0.3 diagnostico ===\n");
     logf_("UUID SPP alvo: %s\n", BP_UUID);
     manager = bt_manager();
     logf_("sharedInstance: %s\n", manager ? "OK" : "null");
     if (manager) {
         static const char *bools[] = {"enabled", "powered", "connectable", 0};
         int i;
+        /* resumo primeiro: e o que a foto precisa mostrar */
         for (i = 0; bools[i]; i++)
             logf_("%s: %s\n", bools[i], responds(manager, bools[i])
                   ? ((int)(long)objc_msgSend(manager, sel(bools[i])) ? "1" : "0")
                   : "ausente");
-        g_device = find_buds_device(manager);
-        logf_("Buds encontrado na lista: %s\n", g_device ? "sim" : "nao");
+        set_device(0);
+        g_pick_index = -1;
+        find_buds_device(manager);
         if (g_device) {
-            static const char *objs[] = {"name", "address", "services",
-                                         "serviceUUIDs", "connectedServices", 0};
+            char masked[64];
+            logf_("Buds reconhecido: %s (%s)\n", device_name(g_device),
+                  mask_addr(device_addr(g_device), masked, sizeof(masked)));
+            if (g_candidate_count > 1)
+                logf_("Mais de um candidato: use o botao Trocar fone.\n");
+            if (status_label) objc_msgSend(status_label, sel("setText:"),
+                str("Buds reconhecido — agora toque em 2 · Conectar"));
+        } else if (g_all_count > 0) {
+            logf_("Nenhum nome de Buds/Galaxy/Samsung na lista acima. "
+                  "Se o fone tem nome personalizado, use Trocar fone "
+                  "para escolher manualmente.\n");
+            if (status_label) objc_msgSend(status_label, sel("setText:"),
+                str("Fone não reconhecido pelo nome — use Trocar fone"));
+        } else {
+            logf_("NENHUM aparelho pareado visivel. Confira: modo aviao "
+                  "DESLIGADO, Bluetooth ligado e Buds2 pareado em "
+                  "Ajustes > Bluetooth (caixa aberta, fones fora, "
+                  "desconectado do celular).\n");
+            if (status_label) objc_msgSend(status_label, sel("setText:"),
+                str("Nenhum aparelho pareado — veja o log do diagnóstico"));
+        }
+        if (g_device) {
+            static const char *objs[] = {"services", "serviceUUIDs",
+                                         "connectedServices", 0};
             for (i = 0; objs[i]; i++)
                 logf_("device.%s: %s\n", objs[i], responds(g_device, objs[i])
                       ? describe(msg(g_device, objs[i])) : "ausente");
@@ -432,15 +573,13 @@ static void run_diagnostic(void) {
         logf_("BTstack presente (/usr/lib/libBTstack.dylib): %s\n",
               bt ? "sim" : "nao");
     }
+    logf_("--- dump completo de seletores (para a proxima iteracao) ---\n");
     dump_all_methods(objc_getClass("BluetoothManager"), "BluetoothManager");
     dump_all_methods(object_getClass((id)objc_getClass("BluetoothManager")),
                      "BluetoothManager classe");
     dump_all_methods(objc_getClass("BluetoothDevice"), "BluetoothDevice");
     logf_("=== fim do diagnostico ===\n");
     save_log();
-    if (status_label)
-        objc_msgSend(status_label, sel("setText:"),
-            str("Diagnóstico salvo no log — role até o fim"));
 }
 /* Tentativa experimental de abrir o canal SPP. Cada passo e logado e so
  * chama seletores que o objeto realmente declara responder. Se nenhum
@@ -456,7 +595,7 @@ static void try_connect(id self) {
     if (!manager) { logf_("Sem BluetoothManager.\n"); save_log(); return; }
     if (!g_device) g_device = find_buds_device(manager);
     if (!g_device) {
-        logf_("Buds nao encontrado entre pareados. Pareie nos Ajustes.\n");
+        logf_("Buds nao encontrado entre pareados. Pareie nos Ajustes > Bluetooth, modo aviao desligado, ou escolha com Trocar fone.\n");
         if (status_label) objc_msgSend(status_label, sel("setText:"),
             str("Buds não encontrado — pareie nos Ajustes > Bluetooth"));
         save_log(); return;
@@ -472,7 +611,7 @@ static void try_connect(id self) {
             ch = msg1(g_device, candidates[i], str(BP_UUID));
             logf_("  retornou: %s\n", describe(ch));
             if (ch && (responds(ch, "writeData:") || responds(ch, "sendData:"))) {
-                g_channel = ch;
+                g_channel = retain_obj(ch);
                 if (responds(ch, "setDelegate:")) msg1(ch, "setDelegate:", self);
                 logf_("Canal SPP aberto via %s\n", candidates[i]);
                 break;
@@ -503,6 +642,9 @@ static void act_diag(id self, SEL c, id sender) {
 }
 static void act_connect(id self, SEL c, id sender) {
     (void)c; (void)sender; try_connect(self);
+}
+static void act_pick(id self, SEL c, id sender) {
+    (void)c; (void)sender; (void)self; pick_next_device();
 }
 static void act_noise(id self, SEL c, id sender) {
     bp_u8 pl[1]; (void)self; (void)c;
@@ -627,6 +769,7 @@ static int did_finish(id self, SEL c, id app, id opts) {
     float y = 16;
     int i;
     (void)c; (void)app; (void)opts;
+    boot_log("didFinishLaunching inicio\n");
     dlopen("/System/Library/Frameworks/UIKit.framework/UIKit", 1);
     window = objc_msgSend(msg(cls("UIWindow"), "alloc"), sel("initWithFrame:"),
                           (struct Rect){0, 0, 320, 480});
@@ -659,7 +802,10 @@ static int did_finish(id self, SEL c, id app, id opts) {
     y += 44;
     make_button(scroll, 14, y, 142, 46, "1 · Diagnosticar", self, "actDiag:", 0, 0);
     make_button(scroll, 164, y, 142, 46, "2 · Conectar", self, "actConnect:", 0, 1);
-    y += 58;
+    y += 54;
+    make_button(scroll, 14, y, 292, 40, "Trocar fone (seleção manual)",
+                self, "actPick:", 0, 0);
+    y += 52;
 
     /* bateria */
     {
@@ -778,7 +924,7 @@ static int did_finish(id self, SEL c, id app, id opts) {
     msg1(scroll, "addSubview:", log_view);
     y += 276;
     make_label(scroll, 16, y, 288, 52,
-        "LuzBuds v2.0 · protocolo aprendido do GalaxyBudsClient "
+        "LuzBuds v2.0.3 · protocolo aprendido do GalaxyBudsClient "
         "(referência GPL-3.0, código próprio). Arte própria.", 11, 0,
         color(0.55f, 0.52f, 0.70f));
     y += 60;
@@ -788,7 +934,8 @@ static int did_finish(id self, SEL c, id app, id opts) {
     }
     objc_msgSend(window, sel("setRootViewController:"), controller);
     msg(window, "makeKeyAndVisible");
-    logf_("LuzBuds v2.0 iniciado. Sem leitura real, nada e inventado.\n");
+    boot_log("janela visivel\n");
+    logf_("LuzBuds v2.0.3 iniciado. Sem leitura real, nada e inventado.\n");
     logf_("Ordem do teste: 1 Diagnosticar, 2 Conectar, conferir bateria.\n");
     refresh_ui();
     write_shared_state();
@@ -798,13 +945,16 @@ static int did_finish(id self, SEL c, id app, id opts) {
 
 int main(int argc, char **argv) {
     Class delegate;
+    boot_log("main inicio v2.0.3\n");
     dlopen("/System/Library/Frameworks/UIKit.framework/UIKit", 1);
+    boot_log("UIKit dlopen ok\n");
     delegate = objc_allocateClassPair(objc_getClass("NSObject"),
                                       "LuzBudsDelegate", 0);
     class_addMethod(delegate, sel("application:didFinishLaunchingWithOptions:"),
                     (void *)did_finish, "c@:@@");
     class_addMethod(delegate, sel("actDiag:"), (void *)act_diag, "v@:@");
     class_addMethod(delegate, sel("actConnect:"), (void *)act_connect, "v@:@");
+    class_addMethod(delegate, sel("actPick:"), (void *)act_pick, "v@:@");
     class_addMethod(delegate, sel("actNoise:"), (void *)act_noise, "v@:@");
     class_addMethod(delegate, sel("actAmbient:"), (void *)act_ambient, "v@:@");
     class_addMethod(delegate, sel("actEq:"), (void *)act_eq, "v@:@");

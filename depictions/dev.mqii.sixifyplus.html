@@ -14,18 +14,18 @@ li{margin:6px 0}.warn{background:#fff7e0;border:1px solid #e8cf8a}
 <body>
 <div class="card">
 <h1>SixifyPlus (interface nova + letras + DJ)</h1>
-<p class="sub">Versão 1.1.5 · iOS 6 · tweak companion do Sixify 0.3.8 · Spotify Premium obrigatório</p>
+<p class="sub">Versão 1.1.6 · iOS 6 · tweak companion do Sixify 0.3.8 · Spotify Premium obrigatório</p>
 <p>Tweak da mqii que injeta no Sixify (cliente Spotify não-oficial do samcejko) e adiciona:</p>
 <ul>
-<li><b>Interface nova</b> — toque no botão roxo <b>Luz</b> no canto do Sixify: Início, Playlists, Busca, Tocando agora e aba <b>Eu</b> com sua foto, nome e plano reais. O botão <b>Original</b> volta para a tela do Sixify sem parar a música.</li>
-<li><b>Letras sincronizadas</b> — linha atual grande em destaque, vizinhas apagadas, fundo na cor da capa, leve para o iPod touch 4.</li>
+<li><b>Interface nova (experimental)</b> — na 1.1.6 ela vem <b>desligada por padrão</b> e sem botão Luz, porque ainda travava/fechava no iPod. Para testar, ligue manualmente em <b>Ajustes &gt; SixifyPlus &gt; Interface nova (experimental)</b>; pode travar/fechar.</li>
+<li><b>Letras sincronizadas</b> — linha atual grande em destaque, vizinhas apagadas, fundo na cor da capa, leve para o iPod touch 4 (dentro da interface experimental).</li>
 <li><b>Desativar o Spotify Connect</b> — o iPod não se anuncia no Wi-Fi nem aceita controle remoto; login por código e playback local seguem normais.</li>
 <li><b>Smart Shuffle local</b> — ao ligar o aleatório, a fila é reordenada espalhando artistas e recebe recomendações da rádio da faixa atual, 1 a cada 3 músicas, sem alterar sua playlist.</li>
 <li><b>DJ Luz</b> — sessão contínua: a fila se completa sozinha com a rádio da faixa atual, sem duplicatas. Equivalente local, <b>não</b> é o DJ oficial do Spotify.</li>
 <li><b>Tradução PT-BR parcial</b> da interface.</li>
 </ul>
-<p><b>1.1.5:</b> não derruba o Sixify em segundo plano — construtor mínimo, nenhum trabalho pesado automático ao abrir (sem fetch, varredura, timer repetido ou capas antes de tocar no botão Luz), botão Luz leve com tentativas únicas, preferências em cache, hooks guardados com log por etapa e qualquer falha desliga o tweak na sessão sem fechar o app.</p>
-<p>Ajustes em <b>Ajustes &gt; SixifyPlus</b> (interface nova, Connect, Smart Shuffle, DJ Luz). Feche e reabra o Sixify após mudar.</p>
+<p><b>1.1.6:</b> estabilidade primeiro — skin desligada por padrão com chave nova de preferência (a antiga ligada não religa sozinha), sem botão Luz e sem trabalho de UI ao abrir; ficam Connect off, Smart Shuffle, DJ Luz e Ajustes. Log por etapa em <b>/var/mobile/Library/SixifyPlus-diag.log</b>.</p>
+<p>Ajustes em <b>Ajustes &gt; SixifyPlus</b> (interface nova experimental, Connect, Smart Shuffle, DJ Luz). Feche e reabra o Sixify após mudar.</p>
 </div>
 <div class="card warn">
 <p><b>Requer o Sixify 0.3.8 instalado</b> (source arquivada do samcejko/minhtridotnet). Este pacote não contém código nem binário do Sixify. Sem afiliação com Spotify ou samcejko.</p>

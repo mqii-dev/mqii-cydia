@@ -49,7 +49,7 @@ PKGS = [
   ("Correio skeuo para iPad","1.0.0","dev.mqii.correioskeuo.ipad","correioskeuo","iOS 8.4.1 · 9.3.5","Utilities",
   "Versão separada do Correio skeuo para iPad: e-mail (Gmail) skeuomórfico com layout de tela grande, TLS moderno embutido.",
   "Login com senha de app do Google exige 2SV ligado na conta. Sem push; anexo só como clipe. Execução no iPad ainda em teste."),
-("Muse","0.3.1","dev.mqii.muse","claude","iOS 6.1.6","Utilities",
+("Muse","0.3.2","dev.mqii.muse","claude","iOS 6.1.6","Utilities",
   "Chat do Muse no visual skeuomórfico do Mensagens do iOS 6: tu escreve no iPod e o Muse responde na conversa, pela rota Muse Mail — sem Google e sem 2SV.",
   "Precisa de uma conta de e-mail tua (preset Mailo padrão, GMX alternativo; senha comum digitada só no aparelho) com o endereço verificado no Muse Mail. Resposta em minutos, não instantânea. Login real só o teu iPod prova."),
   ("Muse para iPad","0.3.0","dev.mqii.muse.ipad","claude","iOS 8.4.1 · 9.3.5","Utilities",

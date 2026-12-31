@@ -69,14 +69,14 @@ html = f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mqii-cydia — apps e tweaks para iOS antigo</title>
 <meta name="description" content="Repositório Cydia da mqii: LuzBuds, SixifyPlus, LuzManga, LuzCord, LuzTube, LuzWeb, LuzBoard e mais, para iPod touch 4 / iOS 6 e iPad antigo. Feito por mqii e Muse AI.">
 <link rel="icon" href="icons/bocchi.png">
 <style>
-:root{{--bg:#0d0b14;--bg2:#16121f;--card:#1b1628;--line:#2c2340;--text:#f4f0fa;--muted:#b8aed0;--pink:#f7a8c4;--pink2:#e56b9a;--accent:#8fd8ff}}
-@media (prefers-color-scheme:light){{:root{{--bg:#faf7fc;--bg2:#f3edf8;--card:#fff;--line:#e6dcf0;--text:#241a33;--muted:#6b5d82;--pink:#d14d82;--pink2:#b83a6e;--accent:#0b6fa4}}}}
-*{{box-sizing:border-box}}body{{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--bg2),var(--bg) 420px);color:var(--text);line-height:1.55}}
+:root{color-scheme:light;--bg:#faf7fc;--bg2:#f3edf8;--card:#fff;--line:#e6dcf0;--text:#241a33;--muted:#6b5d82;--pink:#d14d82;--pink2:#b83a6e;--accent:#0b6fa4}
+*{{box-sizing:border-box}}button,input{{font:inherit}}body{{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--bg2),var(--bg) 420px);color:var(--text);line-height:1.55}}
 .wrap{{max-width:1080px;margin:0 auto;padding:0 20px 64px}}
 header{{text-align:center;padding:56px 0 8px}}
 .avatar{{width:132px;height:132px;border-radius:32px;object-fit:cover;border:3px solid var(--pink);box-shadow:0 18px 44px rgba(229,107,154,.35)}}

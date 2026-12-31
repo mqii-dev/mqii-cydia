@@ -93,7 +93,21 @@ PKGS = [
 ('LuzManga iOS 10', '1.0.1.10', 'dev.mqii.luzmanga.ios10', 'luzmanga', 'iOS 10.3.3', 'Utilities', 'MangaDex PT-BR + EPUB/TXT no iOS 10.3.3.', '⚠️ NÃO TESTADO AINDA: gate de teste duplo aprovado, mas execução em aparelho real ainda não provada — instala por tua conta, um por vez, e conta pra gente o resultado. Capítulos PT-BR dependem do MangaDex.'),
 ('Faxina iOS 5', '1.0.0', 'dev.mqii.faxina.ios5', 'faxina', 'iOS 5.1.1', 'Utilities', 'Debloat reversível skeuo pro iPod touch 3 / iPad 1 no iOS 5.1.1, catálogo próprio de 29 itens.', '⚠️ NÃO TESTADO AINDA: gate de teste duplo aprovado, mas execução em aparelho real ainda não provada — instala por tua conta, um por vez, e conta pra gente o resultado. Selos SEGURO/CUIDADO/NÃO SEGURO; sem limpar tudo.'),
 ('LuzManga iOS 5', '1.0.0', 'dev.mqii.luzmanga.ios5', 'luzmanga', 'iOS 5.1.1', 'Utilities', 'Leitor local de EPUB/TXT (sem rede), leve pros 256 MB do iOS 5.1.1.', '⚠️ NÃO TESTADO AINDA: gate de teste duplo aprovado, mas execução em aparelho real ainda não provada — instala por tua conta, um por vez, e conta pra gente o resultado. Um capítulo por vez; tetos de memória.'),
-('Muse iOS 5', '0.3.2', 'dev.mqii.muse.ios5', 'claude', 'iOS 5.1.1', 'Utilities', 'Chat Muse via Muse Mail (Mailo/GMX) com TLS embutido no iOS 5.1.1.', '⚠️ NÃO TESTADO AINDA: gate de teste duplo aprovado, mas execução em aparelho real ainda não provada — instala por tua conta, um por vez, e conta pra gente o resultado. Resposta em minutos; arranque no iOS 5 é o item nº 1 a provar.')
+('Muse iOS 5', '0.3.2', 'dev.mqii.muse.ios5', 'claude', 'iOS 5.1.1', 'Utilities', 'Chat Muse via Muse Mail (Mailo/GMX) com TLS embutido no iOS 5.1.1.', '⚠️ NÃO TESTADO AINDA: gate de teste duplo aprovado, mas execução em aparelho real ainda não provada — instala por tua conta, um por vez, e conta pra gente o resultado. Resposta em minutos; arranque no iOS 5 é o item nº 1 a provar.'),
+("Fotos skeuo","1.0.1","dev.mqii.fotosskeuo","fotosskeuo","iOS 6.1.6 · 8.4.1 · 9.3.5","Utilities",
+  "Google Fotos com aparência skeuomórfica fiel ao iOS 6 e arte própria, sem identidade mqii/Luz: álbuns, Rolo da Câmera, fila de backup/upload sem duplicar, ver os próprios uploads e importar escolhidas via Picker oficial.",
+  "⚠️ NÃO TESTADO AINDA no aparelho real: gate 2x + aberto/navegado no emulador iOS 6.1.6. Biblioteca completa é impossível (Google cortou a API em 2025-03-31). Criar o cliente no Google Cloud exige 2SV de quem cria — usa uma conta secundária pra criar; tua principal só autoriza 1x no PC, sem 2SV. Credencial só no aparelho."),
+("Drive skeuo","0.9.0","prototipo.drive.ios6","driveskeuo","iOS 6.1.6 · 8.4.1 · 9.3.5","Utilities",
+  "Google Drive com aparência skeuomórfica fiel ao iOS 6 e arte própria: arquivos, recentes, compartilhados, busca, cota, baixar/abrir, nova nota/pasta, upload, estrela e lixeira, TLS moderno verificado.",
+  "⚠️ NÃO TESTADO AINDA no aparelho real: gate 2x + aberto/navegado no emulador iOS 6.1.6. Login não funciona dentro do iOS 6: autoriza no PC/celular e provisiona pela rede local; criar o cliente OAuth exige 2SV de quem cria (conta secundária). Cada um com seu cliente. Credencial só no aparelho."),
+("Correio Nativo 6","0.1.2","dev.mqii.correionativo6","correionativo6","iOS 6.1.6 · 8.4.1 · 9.3.5","Tweaks",
+  "Mail nativo de volta com TLS moderno verificado: daemon local só em loopback (zero injeção, nada de MobileSubstrate), certificado/hostname conferidos e raízes modernas embutidas, com app guia por provedor.",
+  "⚠️ NÃO TESTADO AINDA no aparelho real: gate 2x + daemon/guia no emulador. GMX com senha comum, sem 2SV, é o caminho provável; iCloud/Gmail exigem senha de app (2FA/2SV). Outlook impossível; iCloud backup/Fotos/Notas impossível."),
+("LuzBackup","1.0.0","dev.mqii.luzbackup","luzbackup","iOS 6.1.6 · 8.4.1 · 9.3.5","Utilities",
+  "Backup completo num arquivo só (.luzbackup), restaurável pelo próprio app: fotos, contatos, notas, fontes/lista do Cydia e ajustes dos apps Luz. Leve pros 256 MB, em streaming.",
+  "⚠️ NÃO TESTADO AINDA no aparelho real: gate 2x + backup real criado no emulador. Senhas/tokens nunca entram; arquivo não criptografado. Restaurar confere hash de tudo, confirma e guarda backup do estado atual antes. Exportar/importar só rede local, por ação tua."),
+
+
 ]
 
 def data_uri(icon):
@@ -101,14 +115,14 @@ def data_uri(icon):
     return "data:image/png;base64,"+"".join(raw.split())
 
 def nao_testado(pid):
-    return pid.endswith((".ipad",".ios7",".ios10",".ios5",".universal89")) or pid=="dev.mqii.faxina"
+    return pid.endswith((".ipad",".ios7",".ios10",".ios5",".universal89")) or pid in ("dev.mqii.faxina","dev.mqii.fotosskeuo","prototipo.drive.ios6","dev.mqii.correionativo6","dev.mqii.luzbackup")
 cards_ok = ""; cards_nt = ""
 for name, ver, pid, icon, ios, section, desc, warn in PKGS:
     device = ("iPhone 4 · iOS 7.1.2 · 512 MB" if pid.endswith(".ios7") else
               "iPhone 5 · iOS 10.3.3 · 1 GB" if pid.endswith(".ios10") else
               "iPod touch 3 / iPad 1 · iOS 5.1.1 · 256 MB" if pid.endswith(".ios5") else
               "Universal 8/9 · iPhone 4s · iPod touch 5 · iPad 2/mini 1 · 512 MB" if pid.endswith(".universal89") else
-              "iPod/iPhone/iPad · 256+512 MB" if pid=="dev.mqii.faxina" else
+              "iPod/iPhone/iPad · 256+512 MB" if pid in ("dev.mqii.faxina","dev.mqii.fotosskeuo","prototipo.drive.ios6","dev.mqii.correionativo6","dev.mqii.luzbackup") else
               "Só iPad · iPad mini 1 · 512 MB" if pid=="dev.mqii.luzmanga.ipad" else
               "Universal 8/9 · iPhone 4s · iPod touch 5 · iPad 2/mini 1 · 512 MB" if pid.endswith(".ipad") else
               "iPod touch 4 · 256 MB")

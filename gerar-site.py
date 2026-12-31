@@ -16,44 +16,49 @@ for size, name in [(64,"CydiaIcon.png.b64"),(128,"CydiaIcon@2x.png.b64"),(192,"C
 b64_png(src.resize((512,512), Image.LANCZOS), os.path.join(ROOT,"icons","bocchi.png.b64"))
 
 PKGS = [
- ("LuzBuds","2.3.3","dev.mqii.luzbuds","luzbuds","iOS 6","Utilities",
+ ("LuzBuds","2.3.3","dev.mqii.luzbuds","luzbuds","iOS 6.1.6","Utilities",
   "Gerenciador do Galaxy Buds2 (SM-R177): bateria, ANC, som ambiente, equalizador e diagnóstico Bluetooth, com topo centralizado estilo One UI.",
   "Bateria/ANC/EQ reais ainda não provados no aparelho; no modo controle via BTstack a música pausa. Sem leitura real, nenhum número é inventado."),
- ("LuzBuds Widget","2.0.4","dev.mqii.luzbuds.widget","luzbuds-widget","iOS 6","Addons",
+ ("LuzBuds Widget","2.0.4","dev.mqii.luzbuds.widget","luzbuds-widget","iOS 6.1.6","Addons",
   "Widget da Central de Notificações com a bateria do Galaxy Buds2 (esquerdo, direito e caixa), lendo o estado gravado pelo LuzBuds.",
   "Depende do LuzBuds. Depois de instalar: respring e ativar em Ajustes > Notificações > LuzBuds."),
- ("SixifyPlus","1.1.7","dev.mqii.sixifyplus","sixifyplus","iOS 6","Tweaks",
+ ("SixifyPlus","1.1.7","dev.mqii.sixifyplus","sixifyplus","iOS 6.1.6","Tweaks",
   "Companion do Sixify: desativar Spotify Connect, Smart Shuffle local, DJ Luz, PT-BR parcial e log de diagnóstico.",
   "Exige Sixify 0.3.8 e Spotify Premium. Skin nova desligada por padrão (experimental, em Ajustes). Sem código do Sixify."),
- ("LuzManga","1.0.9","dev.mqii.luzmanga","luzmanga","iOS 6","Utilities",
+ ("LuzManga","1.0.9","dev.mqii.luzmanga","luzmanga","iOS 6.1.6","Utilities",
   "Leitor de mangá do MangaDex em PT-BR (fallback rotulado), favoritos, progresso e leitura de EPUB/TXT teus.",
   "Light novel não é baixada: o app lê os teus arquivos. Capítulos PT-BR dependem do MangaDex."),
- ("LuzManga para iPad","1.0.1","dev.mqii.luzmanga.ipad","luzmanga","iOS 8–9","Utilities",
+ ("LuzManga para iPad","1.0.1","dev.mqii.luzmanga.ipad","luzmanga","iOS 8.4.1 · 9.3.5","Utilities",
   "Mesma interface do LuzManga, adaptada ao iPad com rotação e transições suaves. MangaDex PT-BR + EPUB/TXT.",
   "Pacote separado: não instala junto com o LuzManga de iOS 6. Execução no aparelho ainda em teste."),
- ("LuzCord","1.2.0","dev.mqii.luzcord","luzcord","iOS 6","Utilities",
+ ("LuzCord","1.2.0","dev.mqii.luzcord","luzcord","iOS 6.1.6","Utilities",
   "Cliente de Discord leve e não-oficial, feito pros 256 MB do iPod touch 4: login por e-mail e senha (com 2FA), ler e responder sem o peso do app oficial.",
   "Senha nunca guardada; só o token fica no aparelho, nunca enviado pra mqii. Se o Discord pedir captcha, cai pro login por token. Cliente de terceiros pode violar os termos do Discord — conta secundária recomendada."),
- ("LuzTube","1.0.4","dev.mqii.luztube","luztube","iOS 6","Utilities",
+ ("LuzTube","1.0.4","dev.mqii.luztube","luztube","iOS 6.1.6","Utilities",
   "Cliente de YouTube leve e não-oficial: início, busca, inscritos, player 360p, comentários, mini-player e continuar assistindo.",
   "Login por código de dispositivo (senha nunca digitada no iPod). Vídeos só adaptativos ou com restrição podem não tocar."),
- ("LuzWeb","1.0.2","dev.mqii.luzweb","luzweb","iOS 6","Utilities",
+ ("LuzWeb","1.0.2","dev.mqii.luzweb","luzweb","iOS 6.1.6","Utilities",
   "Navegador virtual remoto: o Chromium moderno roda num servidor em casa e o iPod mostra os frames e manda os toques.",
   "Exige o servidor LuzWeb no mesmo Wi-Fi, sem TLS: só rede de casa, nada de senha de banco."),
- ("LuzBoard","1.0","dev.mqii.luzboard","luzboard","iOS 6","Tweaks",
+ ("LuzBoard","1.0","dev.mqii.luzboard","luzboard","iOS 6.1.6","Tweaks",
   "Temas completos estilo DreamBoard: OneUI 7, AOSP e iOS 18 mudando a tela inicial inteira, com gaveta de apps e busca.",
   "⚠️ O mais perigoso da suite: já crashou um iPod ao abrir. Instala por tua conta e risco, por último."),
 ]
 
+def data_uri(icon):
+    raw=open(os.path.join(ROOT,"icons",icon+".png.b64")).read()
+    return "data:image/png;base64,"+"".join(raw.split())
+
 cards = ""
 for name, ver, pid, icon, ios, section, desc, warn in PKGS:
+    device = "iPad mini 1 · 512 MB" if "8.4.1" in ios else "iPod touch 4 · 256 MB"
     cards += f"""
-      <article class="card" data-busca="{name.lower()} {pid} {desc.lower()}">
+      <article class="card" data-busca="{name.lower()} {pid} {ios.lower()} {device.lower()} {desc.lower()}">
         <div class="card-top">
-          <img class="icon" src="icons/{icon}.png" alt="Ícone do {name}" width="64" height="64" loading="lazy">
+          <img class="icon" src="{data_uri(icon)}" alt="Ícone do {name}" width="64" height="64" loading="lazy">
           <div>
             <h3>{name}</h3>
-            <p class="meta"><span class="badge">{ios}</span> <span class="badge ghost">{section}</span> <span class="ver">v{ver}</span></p>
+            <p class="meta"><span class="badge">{ios}</span> <span class="badge ghost">{device}</span> <span class="badge ghost">{section}</span> <span class="ver">v{ver}</span></p>
           </div>
         </div>
         <p class="desc">{desc}</p>
@@ -72,10 +77,10 @@ html = f"""<!DOCTYPE html>
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>mqii-cydia — apps e tweaks para iOS antigo</title>
-<meta name="description" content="Repositório Cydia da mqii: LuzBuds, SixifyPlus, LuzManga, LuzCord, LuzTube, LuzWeb, LuzBoard e mais, para iPod touch 4 / iOS 6 e iPad antigo. Feito por mqii e Muse AI.">
-<link rel="icon" href="icons/bocchi.png">
+<meta name="description" content="Repositório Cydia da mqii: LuzBuds, SixifyPlus, LuzManga, LuzCord, LuzTube, LuzWeb, LuzBoard e mais, para iOS 6.1.6, 8.4.1 e 9.3.5 — iPod touch 4 (256 MB) e iPad mini 1 (512 MB). Feito por mqii e Muse AI.">
+<link rel="icon" href="{data_uri('bocchi')}">
 <style>
-:root{color-scheme:light;--bg:#faf7fc;--bg2:#f3edf8;--card:#fff;--line:#e6dcf0;--text:#241a33;--muted:#6b5d82;--pink:#d14d82;--pink2:#b83a6e;--accent:#0b6fa4}
+:root{{color-scheme:light;--bg:#faf7fc;--bg2:#f3edf8;--card:#fff;--line:#e6dcf0;--text:#241a33;--muted:#6b5d82;--pink:#d14d82;--pink2:#b83a6e;--accent:#0b6fa4}}
 *{{box-sizing:border-box}}button,input{{font:inherit}}body{{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--bg2),var(--bg) 420px);color:var(--text);line-height:1.55}}
 .wrap{{max-width:1080px;margin:0 auto;padding:0 20px 64px}}
 header{{text-align:center;padding:56px 0 8px}}
@@ -93,6 +98,9 @@ button.copy:hover{{filter:brightness(1.1)}}
 .stats{{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0 0}}
 .stat{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 18px;text-align:center}}
 .stat b{{display:block;font-size:1.3rem;color:var(--pink)}}.stat span{{color:var(--muted);font-size:.82rem}}
+.support{{margin:34px auto 0;max-width:760px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;text-align:left}}
+.support h2{{font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;color:var(--pink);margin:0 0 10px}}
+.support p{{margin:0 0 8px;color:var(--muted)}}.support b{{color:var(--text)}}
 .search{{margin:40px 0 6px}}
 .search input{{width:100%;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1rem}}
 .search input:focus{{outline:2px solid var(--pink);outline-offset:2px}}
@@ -125,9 +133,9 @@ footer a{{color:var(--pink)}}
 <body>
 <div class="wrap">
   <header>
-    <img class="avatar" src="icons/bocchi.png" alt="Foto do repo mqii-cydia" width="132" height="132">
+    <img class="avatar" src="{data_uri('bocchi')}" alt="Foto do repo mqii-cydia" width="132" height="132">
     <h1>mqii<span class="pink">-cydia</span></h1>
-    <p class="tagline">Apps e tweaks nossos para iOS antigo — iPod touch 4 / iOS 6.1.6 e iPad mini 1. Arte própria, limites honestos, feitos por mqii e Muse AI.</p>
+    <p class="tagline">Apps e tweaks nossos para iOS antigo, englobando os aparelhos do Luiz: <b>iPod touch 4</b> (iOS 6.1.6, 256 MB) e <b>iPad mini 1</b> (iOS 8.4.1 e 9.3.5, 512 MB). Arte própria, limites honestos, feitos por mqii e Muse AI.</p>
     <div class="source">
       <h2>Adicionar no Cydia</h2>
       <p>Fontes → Editar → Adicionar, e cola o endereço:</p>
@@ -138,10 +146,17 @@ footer a{{color:var(--pink)}}
     </div>
     <div class="stats">
       <div class="stat"><b>{len(PKGS)}</b><span>pacotes</span></div>
-      <div class="stat"><b>iOS 6</b><span>foco principal</span></div>
-      <div class="stat"><b>256 MB</b><span>de RAM, respeitados</span></div>
+      <div class="stat"><b>6.1.6 · 8.4.1 · 9.3.5</b><span>versões de iOS suportadas</span></div>
+      <div class="stat"><b>256 + 512 MB</b><span>iPod touch 4 e iPad mini 1</span></div>
     </div>
   </header>
+
+  <section class="support" aria-label="Aparelhos e versões suportados">
+    <h2>Suporte</h2>
+    <p><b>iPod touch 4</b> — iOS <b>6.1.6</b>, 256 MB de RAM: a maioria dos pacotes, feitos leves pra ele.</p>
+    <p><b>iPad mini 1</b> — iOS <b>8.4.1</b> e <b>9.3.5</b>, 512 MB de RAM: versões de iPad, como o LuzManga para iPad.</p>
+    <p>O repo no conjunto cobre as três versões; cada pacote traz o selo da versão e do aparelho onde ele roda — nem todo pacote roda em tudo, e o selo diz a verdade de cada um.</p>
+  </section>
 
   <div class="search"><input id="busca" type="search" placeholder="Buscar pacote… (ex.: mangá, buds, discord)" aria-label="Buscar pacote"></div>
 

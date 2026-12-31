@@ -2,8 +2,18 @@
 
 <p align="center"><img src="https://mqii-dev.github.io/mqii-cydia/icons/bocchi.png" width="128" alt="Foto do repo mqii-cydia"></p>
 
-Repositório Cydia da **mqii** para iOS antigo (iPod touch 4 / iOS 6.1.6):
-apps e tweaks nossos, com arte própria, feitos por mqii e Muse AI.
+Repositório Cydia da **mqii** para iOS antigo, englobando os aparelhos
+do Luiz: **iPod touch 4** (iOS 6.1.6, 256 MB de RAM) e **iPad mini 1**
+(iOS 8.4.1 e 9.3.5, 512 MB de RAM). Apps e tweaks nossos, com arte
+própria, feitos por mqii e Muse AI.
+
+## Suporte
+
+O repo no conjunto cobre **iOS 6.1.6, 8.4.1 e 9.3.5**. Nem todo pacote
+roda em tudo: a maioria é para iOS 6.1.6 no iPod touch 4 (256 MB), e as
+versões de iPad — como o LuzManga para iPad — são para iOS 8.4.1/9.3.5
+no iPad mini 1 (512 MB). Cada pacote traz o selo da versão e do aparelho
+onde ele roda, no site e na página de detalhes.
 Site do repo: https://mqii-dev.github.io/mqii-cydia/
 
 ## Adicionar no Cydia

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faxina iOS 5 — mqii-cydia</title>
+<meta name="description" content="Faxina iOS 5 1.0.0 para iOS 5.1.1, do repo mqii-cydia. NÃO TESTADO AINDA em aparelho real. Feito por mqii e Muse AI.">
+<style>
+:root{color-scheme:light;--bg:#faf7fc;--bg2:#f3edf8;--card:#fff;--line:#e6dcf0;--text:#241a33;--muted:#6b5d82;--pink:#d14d82;--pink2:#b83a6e;--accent:#0b6fa4}
+*{box-sizing:border-box}button,input{font:inherit}
+body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#faf7fc;background:linear-gradient(180deg,var(--bg2),var(--bg) 420px);color:#241a33;color:var(--text);line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 56px}
+.back{display:inline-block;margin:22px 0 0;color:#d14d82;color:var(--pink);text-decoration:none;font-weight:600}
+header{text-align:center;padding:30px 0 6px}
+.tweak-icon{width:96px;height:96px;border-radius:24px;object-fit:cover;border:3px solid #d14d82;border:3px solid var(--pink);box-shadow:0 14px 34px rgba(209,77,130,.30);margin:0 auto 14px;display:block;background:#fff}
+h1{font-size:2.4rem;margin:0 0 6px;letter-spacing:0}
+h1 .pink{color:#d14d82;color:var(--pink)}
+.meta{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0 0}
+.badge{background:#b83a6e;background:var(--pink2);color:#fff;border-radius:999px;padding:2px 10px;font-size:.74rem;font-weight:700}
+.badge.ghost{background:transparent;border:1px solid #e6dcf0;border:1px solid var(--line);color:#6b5d82;color:var(--muted)}
+.ver{color:#6b5d82;color:var(--muted);font-size:.9rem}
+.card{background:#fff;background:var(--card);border:1px solid #e6dcf0;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:18px 0}
+.card h2{margin:0 0 10px;font-size:1.15rem}
+.card p{margin:0 0 10px}
+ul{margin:0;padding-left:20px}li{margin:6px 0}
+li b{color:#d14d82;color:var(--pink)}
+.warn{border-color:#f2c4d8}
+.warn h2{color:#b83a6e;color:var(--pink2)}
+.pid code{color:#0b6fa4;color:var(--accent);font-size:.85rem}
+.actions{display:flex;gap:10px;margin:20px 0 0}
+.btn{flex:1;text-align:center;background:#b83a6e;background:var(--pink2);color:#fff;text-decoration:none;font-weight:600;border-radius:11px;padding:12px}
+.btn.ghost{background:transparent;border:1px solid #e6dcf0;border:1px solid var(--line);color:#241a33;color:var(--text)}
+.btn:hover{filter:brightness(1.12)}
+footer{text-align:center;color:#6b5d82;color:var(--muted);margin-top:36px;font-size:.92rem}
+footer a{color:#d14d82;color:var(--pink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">&larr; mqii-cydia</a>
+<header>
+<img class="tweak-icon" src="data:image/png;base64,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" alt="Ícone do Faxina iOS 5" width="96" height="96">
+<h1>Faxina iOS 5</h1>
+<p class="meta"><span class="badge">iOS 5.1.1</span><span class="badge ghost">iPod touch 3 / iPad 1 · 256 MB</span><span class="badge ghost">Utilities</span><span class="ver">versão 1.0.0</span> <span class="badge" style="background:#8a5a00">⚠️ NÃO TESTADO AINDA</span></p>
+</header>
+<div class="card">
+<p>Debloat reversível skeuo pro iPod touch 3 / iPad 1 no iOS 5.1.1, catálogo próprio de 29 itens.</p>
+<p class="pid"><code>dev.mqii.faxina.ios5</code></p>
+<div class="actions">
+<a class="btn" href="../pool/dev.mqii.faxina.ios5_1.0.0_iphoneos-arm.deb">Baixar .deb</a>
+<a class="btn ghost" href="../">Voltar ao repo</a>
+</div>
+</div>
+<div class="card warn">
+<h2>Avisos honestos</h2>
+<p>⚠️ NÃO TESTADO AINDA: gate de teste duplo aprovado, mas execução em aparelho real ainda não provada — instala por tua conta, um por vez, e conta pra gente o resultado. Selos SEGURO/CUIDADO/NÃO SEGURO; sem limpar tudo.</p>
+</div>
+<footer>Feito por mqii e Muse AI · <a href="../">repo mqii-cydia</a></footer>
+</div>
+</body>
+</html>

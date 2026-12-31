@@ -31,9 +31,15 @@ PKGS = [
  ("LuzManga para iPad","1.0.1","dev.mqii.luzmanga.ipad","luzmanga","iOS 8.4.1 · 9.3.5","Utilities",
   "Mesma interface do LuzManga, adaptada ao iPad com rotação e transições suaves. MangaDex PT-BR + EPUB/TXT.",
   "Pacote separado: não instala junto com o LuzManga de iOS 6. Execução no aparelho ainda em teste."),
- ("LuzCord","1.2.0","dev.mqii.luzcord","luzcord","iOS 6.1.6","Utilities",
-  "Cliente de Discord leve e não-oficial, feito pros 256 MB do iPod touch 4: login por e-mail e senha (com 2FA), ler e responder sem o peso do app oficial.",
+ ("LuzCord","1.3.0","dev.mqii.luzcord","luzcord","iOS 6.1.6","Utilities",
+  "Cliente de Discord leve e não-oficial, feito pros 256 MB do iPod touch 4: login por e-mail e senha (com 2FA) e conversa profissional — bolhas com horário, não lidas/menções, digitando, reações, busca e DMs recentes.",
   "Senha nunca guardada; só o token fica no aparelho, nunca enviado pra mqii. Se o Discord pedir captcha, cai pro login por token. Cliente de terceiros pode violar os termos do Discord — conta secundária recomendada."),
+ ("Correio skeuo","1.0.0","dev.mqii.correioskeuo","correioskeuo","iOS 6.1.6","Utilities",
+  "Cliente de e-mail (Gmail) com a aparência skeuomórfica fiel ao iOS 6 e arte própria, sem marca do Gmail: caixas, entrada, leitura, responder, arquivar, excluir, busca e envio, com TLS moderno embutido.",
+  "Login fácil guiado com senha de app do Google digitada só no aparelho — exige verificação em duas etapas (2SV) ligada na conta. Sem push: atualização manual. Anexo ainda só aparece como clipe, sem baixar/abrir."),
+ ("Muse","0.3.0","dev.mqii.muse","claude","iOS 6.1.6","Utilities",
+  "Chat do Muse no visual skeuomórfico do Mensagens do iOS 6: tu escreve no iPod e o Muse responde na conversa, pela rota Muse Mail — sem Google e sem 2SV.",
+  "Precisa de uma conta de e-mail tua (preset GMX, senha comum digitada só no aparelho, POP3/IMAP ligado no site) com o endereço verificado no Muse Mail. Resposta em minutos, não instantânea. Login real só o teu iPod prova."),
  ("LuzTube","1.0.4","dev.mqii.luztube","luztube","iOS 6.1.6","Utilities",
   "Cliente de YouTube leve e não-oficial: início, busca, inscritos, player 360p, comentários, mini-player e continuar assistindo.",
   "Login por código de dispositivo (senha nunca digitada no iPod). Vídeos só adaptativos ou com restrição podem não tocar."),
@@ -171,7 +177,7 @@ footer a{{color:var(--pink)}}
   </div>
 
   <footer>
-    <p>Feito por <b>mqii e Muse AI</b> · <a href="https://github.com/mqii-dev/mqii-cydia">código no GitHub</a> · <a href="https://github.com/mqii-dev/LuzOS">LuzOS</a></p>
+    <p>Feito por <b>mqii e Muse AI</b> · <a href="https://github.com/mqii-dev/mqii-cydia">código no GitHub</a> · <a href="https://github.com/mqii-dev/LuzOS">LuzOS</a> · <a href="depictions/chave.html">chave de assinatura</a></p>
   </footer>
 </div>
 <script>

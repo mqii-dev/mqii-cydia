@@ -37,11 +37,11 @@ PKGS = [
  ("LuzManga para iPad","1.0.1","dev.mqii.luzmanga.ipad","luzmanga","iOS 8.4.1 · 9.3.5","Utilities",
   "Mesma interface do LuzManga, adaptada ao iPad com rotação e transições suaves. MangaDex PT-BR + EPUB/TXT.",
   "Pacote separado: não instala junto com o LuzManga de iOS 6. Execução no aparelho ainda em teste."),
- ("LuzCord","1.3.0","dev.mqii.luzcord","luzcord","iOS 6.1.6","Utilities",
-  "Cliente de Discord leve e não-oficial, feito pros 256 MB do iPod touch 4: login por e-mail e senha (com 2FA) e conversa profissional — bolhas com horário, não lidas/menções, digitando, reações, busca e DMs recentes.",
-  "Senha nunca guardada; só o token fica no aparelho, nunca enviado pra mqii. Se o Discord pedir captcha, cai pro login por token. Cliente de terceiros pode violar os termos do Discord — conta secundária recomendada."),
-  ("LuzCord para iPad","1.3.0","dev.mqii.luzcord.ipad","luzcord","iOS 8.4.1 · 9.3.5","Utilities",
-  "Versão separada do LuzCord para iPad: cliente de Discord leve e não-oficial com conversa profissional, layout de tela grande e rotação.",
+ ("LuzCord","1.4.0","dev.mqii.luzcord","luzcord","iOS 6.1.6","Utilities",
+  "Cliente de Discord leve e não-oficial, feito pros 256 MB do iPod touch 4: login por e-mail e senha (com 2FA) e conversa profissional — bolhas com horário, não lidas/menções, digitando, reações, busca e DMs recentes. Na 1.4.0 as ações viraram ícones (telefone, perfil, responder, reagir, fixar, enviar aviãozinho), sem pilha de botões de texto.",
+  "Senha nunca guardada; só o token fica no aparelho, nunca enviado pra mqii. Se o Discord pedir captcha, cai pro login por token. Cliente de terceiros pode violar os termos do Discord — conta secundária recomendada. Abertura da 1.4.0 no emulador ainda não provada (fila); teste no aparelho é o próximo passo."),
+  ("LuzCord para iPad","1.4.0","dev.mqii.luzcord.ipad","luzcord","iOS 8.4.1 · 9.3.5","Utilities",
+  "Versão separada do LuzCord para iPad: cliente de Discord leve e não-oficial com conversa profissional e ações em ícones (1.4.0), layout de tela grande e rotação.",
   "Pacote separado. Senha nunca guardada; captcha cai pro login por token. Cliente de terceiros pode violar os termos do Discord — conta secundária recomendada. Execução no iPad ainda em teste."),
 ("Correio skeuo","1.0.0","dev.mqii.correioskeuo","correioskeuo","iOS 6.1.6","Utilities",
   "Cliente de e-mail (Gmail) com a aparência skeuomórfica fiel ao iOS 6 e arte própria, sem marca do Gmail: caixas, entrada, leitura, responder, arquivar, excluir, busca e envio, com TLS moderno embutido.",
@@ -73,6 +73,9 @@ PKGS = [
  ("LuzBoard iPad","0.1.0","dev.mqii.luzboard.ipad","luzboard","iOS 8.4.1 · 9.3.5","Tweaks",
   "Etapa 1 segura do LuzBoard para iPad: diagnóstico INERTE, sem tema — só registra no log a versão do iOS, a tela e o que existe na SpringBoard.",
   "Não cria janela, não aplica tema e não faz hook, mesmo ligado. Kill-switch e resgate no Safe Mode. O tema segue parked; execução no iPad ainda em teste."),
+ ("Faxina","1.0.0","dev.mqii.faxina","faxina","iOS 6.1.6 · 8.4.1 · 9.3.5","Utilities",
+  "Debloat conservador e reversível com visual skeuo do iOS 6: libera espaço e desativa o que come RAM, item a item, com tamanho medido no aparelho.",
+  "Selos SEGURO / CUIDADO / NÃO SEGURO (bloqueado, sem botão). Sem \u201climpar tudo\u201d: confirmação item a item, tudo pra lixeira própria com restaurar. Abertura no emulador ainda não provada (fila); teste no aparelho é o próximo passo."),
 ]
 
 def data_uri(icon):
@@ -81,7 +84,7 @@ def data_uri(icon):
 
 cards = ""
 for name, ver, pid, icon, ios, section, desc, warn in PKGS:
-    device = "iPad mini 1 · 512 MB" if "8.4.1" in ios else "iPod touch 4 · 256 MB"
+    device = "iPod/iPhone/iPad · 256+512 MB" if pid=="dev.mqii.faxina" else ("iPad mini 1 · 512 MB" if "8.4.1" in ios else "iPod touch 4 · 256 MB")
     cards += f"""
       <article class="card" data-busca="{name.lower()} {pid} {ios.lower()} {device.lower()} {desc.lower()}">
         <div class="card-top">

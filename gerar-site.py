@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Gera index.html + assets Bocchi do mqii-cydia. Dados conferidos no Packages ao vivo 2026-12-30."""
+import base64, io, os
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+BOCCHI = os.path.expanduser("~/workspace/user/files/3894D0C9-E58A-4796-A9F0-3F03DE2374A9-photo-01152AD6-93EE-41F4-8F75-FCB2B710A2AD.jpg")
+
+def b64_png(img, path):
+    buf = io.BytesIO(); img.save(buf, "PNG", optimize=True)
+    with open(path, "w") as f: f.write(base64.b64encode(buf.getvalue()).decode())
+
+src = Image.open(BOCCHI).convert("RGB")
+for size, name in [(64,"CydiaIcon.png.b64"),(128,"CydiaIcon@2x.png.b64"),(192,"CydiaIcon@3x.png.b64"),(64,"favicon.png.b64")]:
+    b64_png(src.resize((size,size), Image.LANCZOS), os.path.join(ROOT,name))
+b64_png(src.resize((512,512), Image.LANCZOS), os.path.join(ROOT,"icons","bocchi.png.b64"))
+
+PKGS = [
+ ("LuzBuds","2.3.3","dev.mqii.luzbuds","luzbuds","iOS 6","Utilities",
+  "Gerenciador do Galaxy Buds2 (SM-R177): bateria, ANC, som ambiente, equalizador e diagnóstico Bluetooth, com topo centralizado estilo One UI.",
+  "Bateria/ANC/EQ reais ainda não provados no aparelho; no modo controle via BTstack a música pausa. Sem leitura real, nenhum número é inventado."),
+ ("LuzBuds Widget","2.0.4","dev.mqii.luzbuds.widget","luzbuds-widget","iOS 6","Addons",
+  "Widget da Central de Notificações com a bateria do Galaxy Buds2 (esquerdo, direito e caixa), lendo o estado gravado pelo LuzBuds.",
+  "Depende do LuzBuds. Depois de instalar: respring e ativar em Ajustes > Notificações > LuzBuds."),
+ ("SixifyPlus","1.1.7","dev.mqii.sixifyplus","sixifyplus","iOS 6","Tweaks",
+  "Companion do Sixify: desativar Spotify Connect, Smart Shuffle local, DJ Luz, PT-BR parcial e log de diagnóstico.",
+  "Exige Sixify 0.3.8 e Spotify Premium. Skin nova desligada por padrão (experimental, em Ajustes). Sem código do Sixify."),
+ ("LuzManga","1.0.9","dev.mqii.luzmanga","luzmanga","iOS 6","Utilities",
+  "Leitor de mangá do MangaDex em PT-BR (fallback rotulado), favoritos, progresso e leitura de EPUB/TXT teus.",
+  "Light novel não é baixada: o app lê os teus arquivos. Capítulos PT-BR dependem do MangaDex."),
+ ("LuzManga para iPad","1.0.1","dev.mqii.luzmanga.ipad","luzmanga","iOS 8–9","Utilities",
+  "Mesma interface do LuzManga, adaptada ao iPad com rotação e transições suaves. MangaDex PT-BR + EPUB/TXT.",
+  "Pacote separado: não instala junto com o LuzManga de iOS 6. Execução no aparelho ainda em teste."),
+ ("LuzCord","1.1.1","dev.mqii.luzcord","luzcord","iOS 6","Utilities",
+  "Cliente de Discord leve e não-oficial, feito pros 256 MB do iPod touch 4: ler e responder sem o peso do app oficial.",
+  "Token só no aparelho, nunca enviado pra mqii. Cliente de terceiros pode violar os termos do Discord — conta secundária recomendada."),
+ ("LuzTube","1.0.4","dev.mqii.luztube","luztube","iOS 6","Utilities",
+  "Cliente de YouTube leve e não-oficial: início, busca, inscritos, player 360p, comentários, mini-player e continuar assistindo.",
+  "Login por código de dispositivo (senha nunca digitada no iPod). Vídeos só adaptativos ou com restrição podem não tocar."),
+ ("LuzWeb","1.0.2","dev.mqii.luzweb","luzweb","iOS 6","Utilities",
+  "Navegador virtual remoto: o Chromium moderno roda num servidor em casa e o iPod mostra os frames e manda os toques.",
+  "Exige o servidor LuzWeb no mesmo Wi-Fi, sem TLS: só rede de casa, nada de senha de banco."),
+ ("LuzBoard","1.0","dev.mqii.luzboard","luzboard","iOS 6","Tweaks",
+  "Temas completos estilo DreamBoard: OneUI 7, AOSP e iOS 18 mudando a tela inicial inteira, com gaveta de apps e busca.",
+  "⚠️ O mais perigoso da suite: já crashou um iPod ao abrir. Instala por tua conta e risco, por último."),
+]
+
+cards = ""
+for name, ver, pid, icon, ios, section, desc, warn in PKGS:
+    cards += f"""
+      <article class="card" data-busca="{name.lower()} {pid} {desc.lower()}">
+        <div class="card-top">
+          <img class="icon" src="icons/{icon}.png" alt="Ícone do {name}" width="64" height="64" loading="lazy">
+          <div>
+            <h3>{name}</h3>
+            <p class="meta"><span class="badge">{ios}</span> <span class="badge ghost">{section}</span> <span class="ver">v{ver}</span></p>
+          </div>
+        </div>
+        <p class="desc">{desc}</p>
+        <p class="warn">{warn}</p>
+        <p class="pid"><code>{pid}</code></p>
+        <div class="actions">
+          <a class="btn" href="depictions/{pid}.html">Detalhes</a>
+          <a class="btn ghost" href="pool/{pid}_{ver}_iphoneos-arm.deb">Baixar .deb</a>
+        </div>
+      </article>"""
+
+html = f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mqii-cydia — apps e tweaks para iOS antigo</title>
+<meta name="description" content="Repositório Cydia da mqii: LuzBuds, SixifyPlus, LuzManga, LuzCord, LuzTube, LuzWeb, LuzBoard e mais, para iPod touch 4 / iOS 6 e iPad antigo. Feito por mqii e Muse AI.">
+<link rel="icon" href="icons/bocchi.png">
+<style>
+:root{{--bg:#0d0b14;--bg2:#16121f;--card:#1b1628;--line:#2c2340;--text:#f4f0fa;--muted:#b8aed0;--pink:#f7a8c4;--pink2:#e56b9a;--accent:#8fd8ff}}
+@media (prefers-color-scheme:light){{:root{{--bg:#faf7fc;--bg2:#f3edf8;--card:#fff;--line:#e6dcf0;--text:#241a33;--muted:#6b5d82;--pink:#d14d82;--pink2:#b83a6e;--accent:#0b6fa4}}}}
+*{{box-sizing:border-box}}body{{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--bg2),var(--bg) 420px);color:var(--text);line-height:1.55}}
+.wrap{{max-width:1080px;margin:0 auto;padding:0 20px 64px}}
+header{{text-align:center;padding:56px 0 8px}}
+.avatar{{width:132px;height:132px;border-radius:32px;object-fit:cover;border:3px solid var(--pink);box-shadow:0 18px 44px rgba(229,107,154,.35)}}
+h1{{font-size:clamp(2.2rem,6vw,3.4rem);margin:18px 0 4px;letter-spacing:-.02em}}
+h1 .pink{{color:var(--pink)}}
+.tagline{{color:var(--muted);font-size:1.08rem;max-width:640px;margin:0 auto}}
+.source{{margin:30px auto 0;max-width:640px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-align:left}}
+.source h2{{font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;color:var(--pink);margin:0 0 8px}}
+.source p{{margin:0 0 12px;color:var(--muted);font-size:.95rem}}
+.copyrow{{display:flex;gap:10px;flex-wrap:wrap}}
+code.url{{flex:1;min-width:240px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:.95rem;overflow-x:auto;white-space:nowrap}}
+button.copy{{background:var(--pink2);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:600;cursor:pointer}}
+button.copy:hover{{filter:brightness(1.1)}}
+.stats{{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0 0}}
+.stat{{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 18px;text-align:center}}
+.stat b{{display:block;font-size:1.3rem;color:var(--pink)}}.stat span{{color:var(--muted);font-size:.82rem}}
+.search{{margin:40px 0 6px}}
+.search input{{width:100%;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1rem}}
+.search input:focus{{outline:2px solid var(--pink);outline-offset:2px}}
+h2.section{{margin:34px 0 4px;font-size:1.5rem}}
+.sub{{color:var(--muted);margin:0 0 18px}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}}
+.card{{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}}
+.card:hover{{transform:translateY(-3px);border-color:var(--pink)}}
+.card-top{{display:flex;gap:14px;align-items:center}}
+.icon{{border-radius:15px;background:var(--bg2)}}
+.card h3{{margin:0;font-size:1.18rem}}
+.meta{{margin:4px 0 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap}}
+.badge{{background:var(--pink2);color:#fff;border-radius:999px;padding:2px 10px;font-size:.74rem;font-weight:700}}
+.badge.ghost{{background:transparent;border:1px solid var(--line);color:var(--muted)}}
+.ver{{color:var(--muted);font-size:.85rem}}
+.desc{{margin:14px 0 8px}}
+.warn{{margin:0;color:var(--muted);font-size:.9rem}}
+.pid{{margin:12px 0 0}}.pid code{{color:var(--accent);font-size:.82rem}}
+.actions{{margin-top:auto;padding-top:16px;display:flex;gap:10px}}
+.btn{{flex:1;text-align:center;background:var(--pink2);color:#fff;text-decoration:none;font-weight:600;border-radius:11px;padding:10px 12px}}
+.btn.ghost{{background:transparent;border:1px solid var(--line);color:var(--text)}}
+.btn:hover{{filter:brightness(1.12)}}
+.empty{{display:none;text-align:center;color:var(--muted);padding:36px 0}}
+.note{{margin-top:40px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;color:var(--muted)}}
+.note b{{color:var(--text)}}
+footer{{text-align:center;color:var(--muted);margin-top:44px;font-size:.92rem}}
+footer a{{color:var(--pink)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="avatar" src="icons/bocchi.png" alt="Foto do repo mqii-cydia" width="132" height="132">
+    <h1>mqii<span class="pink">-cydia</span></h1>
+    <p class="tagline">Apps e tweaks nossos para iOS antigo — iPod touch 4 / iOS 6.1.6 e iPad mini 1. Arte própria, limites honestos, feitos por mqii e Muse AI.</p>
+    <div class="source">
+      <h2>Adicionar no Cydia</h2>
+      <p>Fontes → Editar → Adicionar, e cola o endereço:</p>
+      <div class="copyrow">
+        <code class="url" id="url">https://mqii-dev.github.io/mqii-cydia/</code>
+        <button class="copy" id="copiar" type="button">Copiar</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>{len(PKGS)}</b><span>pacotes</span></div>
+      <div class="stat"><b>iOS 6</b><span>foco principal</span></div>
+      <div class="stat"><b>256 MB</b><span>de RAM, respeitados</span></div>
+    </div>
+  </header>
+
+  <div class="search"><input id="busca" type="search" placeholder="Buscar pacote… (ex.: mangá, buds, discord)" aria-label="Buscar pacote"></div>
+
+  <h2 class="section">Pacotes</h2>
+  <p class="sub">Tudo que está no repo agora, com a versão atual de cada um.</p>
+  <div class="grid" id="grid">{cards}
+  </div>
+  <p class="empty" id="vazio">Nenhum pacote com esse nome. Tenta outra busca.</p>
+
+  <div class="note">
+    <b>Honestidade primeiro:</b> cada pacote diz o que já foi provado e o que ainda não foi — no emulador, no portão de teste duplo e no aparelho de verdade, nessa ordem. Cliente não-oficial pode parar se o serviço mudar a API, e token/senha ficam sempre só no teu aparelho.
+  </div>
+
+  <footer>
+    <p>Feito por <b>mqii e Muse AI</b> · <a href="https://github.com/mqii-dev/mqii-cydia">código no GitHub</a> · <a href="https://github.com/mqii-dev/LuzOS">LuzOS</a></p>
+  </footer>
+</div>
+<script>
+var busca=document.getElementById('busca'),cards=document.querySelectorAll('.card'),vazio=document.getElementById('vazio');
+busca.addEventListener('input',function(){{var q=busca.value.toLowerCase().trim(),n=0;
+cards.forEach(function(c){{var ok=!q||c.dataset.busca.indexOf(q)>-1;c.style.display=ok?'':'none';if(ok)n++;}});
+vazio.style.display=n?'none':'block';}});
+document.getElementById('copiar').addEventListener('click',function(){{var b=this;
+function feito(){{b.textContent='Copiado!';setTimeout(function(){{b.textContent='Copiar';}},1800);}}
+if(navigator.clipboard&&navigator.clipboard.writeText){{navigator.clipboard.writeText('https://mqii-dev.github.io/mqii-cydia/').then(feito,feito);}}
+else{{var r=document.createRange();r.selectNode(document.getElementById('url'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{{document.execCommand('copy');}}catch(e){{}}feito();}}}});
+</script>
+</body>
+</html>
+"""
+with open(os.path.join(ROOT,"index.html"),"w") as f: f.write(html)
+print("index.html", len(html), "bytes;", len(PKGS), "pacotes; assets Bocchi gerados")

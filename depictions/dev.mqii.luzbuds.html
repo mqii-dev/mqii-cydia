@@ -1,11 +1,66 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LuzBuds</title><style>
-body{font-family:-apple-system,Helvetica,sans-serif;background:#181428;color:#f5f4fc;margin:0;padding:20px}
-h1{font-size:22px} .card{background:#2c2648;border-radius:14px;padding:16px;margin:14px 0}
-.warn{color:#fbbf24} a{color:#a78bfa}</style></head><body>
-<h1>LuzBuds</h1><p>Versão 2.3.3</p><div class="card">Gerenciador do Galaxy Buds2 (SM-R177) para iPod touch 4 / iOS 6: bateria esquerdo/direito/caixa, ANC, som ambiente (3 níveis), equalizador (6 presets), bloqueio de toque, toque e segurar, encontrar fones, alertas de bateria fraca separados por componente e diagnóstico Bluetooth com log exportável. O Buds2 não tem normalização de volume nem EQ de bandas.</div>
-<p class="warn">O canal SPP dos Buds2 ainda precisa ser provado no aparelho;
-sem leitura real, nada é inventado.</p>
-<p>Feito por mqii e Muse AI · <a href="../">repo mqii</a></p>
-</body></html>
+<title>LuzBuds — mqii-cydia</title>
+<meta name="description" content="LuzBuds 2.3.3 para iOS 6, do repo mqii-cydia. Feito por mqii e Muse AI.">
+<style>
+:root{--bg:#faf7fc;--bg2:#f3edf8;--card:#fff;--line:#e6dcf0;--text:#241a33;--muted:#6b5d82;--pink:#d14d82;--pink2:#b83a6e;--accent:#0b6fa4}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0b14;--bg2:#16121f;--card:#1b1628;--line:#2c2340;--text:#f4f0fa;--muted:#b8aed0;--pink:#f7a8c4;--pink2:#e56b9a;--accent:#8fd8ff}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#faf7fc;background:linear-gradient(180deg,var(--bg2),var(--bg) 420px);color:#241a33;color:var(--text);line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 56px}
+.back{display:inline-block;margin:22px 0 0;color:#d14d82;color:var(--pink);text-decoration:none;font-weight:600}
+header{text-align:center;padding:30px 0 6px}
+h1{font-size:2.4rem;margin:0 0 6px;letter-spacing:-.02em}
+h1 .pink{color:#d14d82;color:var(--pink)}
+.meta{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0 0}
+.badge{background:#b83a6e;background:var(--pink2);color:#fff;border-radius:999px;padding:2px 10px;font-size:.74rem;font-weight:700}
+.badge.ghost{background:transparent;border:1px solid #e6dcf0;border:1px solid var(--line);color:#6b5d82;color:var(--muted)}
+.ver{color:#6b5d82;color:var(--muted);font-size:.9rem}
+.card{background:#fff;background:var(--card);border:1px solid #e6dcf0;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:18px 0}
+.card h2{margin:0 0 10px;font-size:1.15rem}
+.card p{margin:0 0 10px}
+ul{margin:0;padding-left:20px}li{margin:6px 0}
+li b{color:#d14d82;color:var(--pink)}
+.warn{border-color:#f2c4d8}
+.warn h2{color:#b83a6e;color:var(--pink2)}
+.pid code{color:#0b6fa4;color:var(--accent);font-size:.85rem}
+.actions{display:flex;gap:10px;margin:20px 0 0}
+.btn{flex:1;text-align:center;background:#b83a6e;background:var(--pink2);color:#fff;text-decoration:none;font-weight:600;border-radius:11px;padding:12px}
+.btn.ghost{background:transparent;border:1px solid #e6dcf0;border:1px solid var(--line);color:#241a33;color:var(--text)}
+.btn:hover{filter:brightness(1.12)}
+footer{text-align:center;color:#6b5d82;color:var(--muted);margin-top:36px;font-size:.92rem}
+footer a{color:#d14d82;color:var(--pink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">&larr; mqii-cydia</a>
+<header>
+<h1>Luz<span class="pink">Buds</span></h1>
+<p class="meta"><span class="badge">iOS 6</span><span class="badge ghost">Utilities</span><span class="ver">versão 2.3.3</span></p>
+</header>
+<div class="card">
+<p>Gerenciador do Galaxy Buds2 (SM-R177) para iPod touch 4 / iOS 6, com topo centralizado estilo One UI.</p>
+<ul>
+<li><b>Bateria:</b> esquerdo, direito e caixa, com alertas de bateria fraca separados por componente.</li>
+<li><b>Controles:</b> ANC, som ambiente (3 níveis), equalizador (6 presets), bloqueio de toque, toque e segurar e encontrar fones.</li>
+<li><b>Diagnóstico:</b> Bluetooth com log exportável.</li>
+<li><b>Limite do hardware:</b> o Buds2 não tem normalização de volume nem EQ de bandas.</li>
+</ul>
+<p class="pid"><code>dev.mqii.luzbuds</code></p>
+<div class="actions">
+<a class="btn" href="../debs/dev.mqii.luzbuds_2.3.3_iphoneos-arm.deb">Baixar .deb</a>
+<a class="btn ghost" href="../">Voltar ao repo</a>
+</div>
+</div>
+<div class="card warn">
+<h2>Avisos honestos</h2>
+<p>O canal SPP dos Buds2 ainda precisa ser provado no aparelho; bateria/ANC/EQ reais ainda não provados e, no modo controle via BTstack, a música pausa. Sem leitura real, nenhum número é inventado.</p>
+</div>
+<footer>Feito por mqii e Muse AI · <a href="../">repo mqii-cydia</a></footer>
+</div>
+</body>
+</html>

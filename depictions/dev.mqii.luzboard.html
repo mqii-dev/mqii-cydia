@@ -3,45 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LuzBoard — temas OneUI 7 / AOSP / iOS 18 para iOS 6</title>
+<title>LuzBoard — mqii-cydia</title>
+<meta name="description" content="LuzBoard 1.0 para iOS 6, do repo mqii-cydia. Feito por mqii e Muse AI.">
 <style>
-body{font-family:-apple-system,Helvetica,Arial,sans-serif;background:#181428;color:#f5f4fc;margin:0;padding:16px}
-.card{background:#2c2648;border-radius:12px;padding:16px;margin:0 auto 14px;max-width:640px}
-h1{font-size:22px;margin:0 0 4px}.sub{color:#b9b3d9;font-size:14px}
-li{margin:6px 0}a{color:#67e8f9}
-.warn{background:#3a2f14;border:1px solid #e8cf8a;color:#fdf3d7}
-b.v{color:#c4b5fd}b.c{color:#67e8f9}
+:root{--bg:#faf7fc;--bg2:#f3edf8;--card:#fff;--line:#e6dcf0;--text:#241a33;--muted:#6b5d82;--pink:#d14d82;--pink2:#b83a6e;--accent:#0b6fa4}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0b14;--bg2:#16121f;--card:#1b1628;--line:#2c2340;--text:#f4f0fa;--muted:#b8aed0;--pink:#f7a8c4;--pink2:#e56b9a;--accent:#8fd8ff}}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#faf7fc;background:linear-gradient(180deg,var(--bg2),var(--bg) 420px);color:#241a33;color:var(--text);line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 56px}
+.back{display:inline-block;margin:22px 0 0;color:#d14d82;color:var(--pink);text-decoration:none;font-weight:600}
+header{text-align:center;padding:30px 0 6px}
+h1{font-size:2.4rem;margin:0 0 6px;letter-spacing:-.02em}
+h1 .pink{color:#d14d82;color:var(--pink)}
+.meta{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0 0}
+.badge{background:#b83a6e;background:var(--pink2);color:#fff;border-radius:999px;padding:2px 10px;font-size:.74rem;font-weight:700}
+.badge.ghost{background:transparent;border:1px solid #e6dcf0;border:1px solid var(--line);color:#6b5d82;color:var(--muted)}
+.ver{color:#6b5d82;color:var(--muted);font-size:.9rem}
+.card{background:#fff;background:var(--card);border:1px solid #e6dcf0;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin:18px 0}
+.card h2{margin:0 0 10px;font-size:1.15rem}
+.card p{margin:0 0 10px}
+ul{margin:0;padding-left:20px}li{margin:6px 0}
+li b{color:#d14d82;color:var(--pink)}
+.warn{border-color:#f2c4d8}
+.warn h2{color:#b83a6e;color:var(--pink2)}
+.pid code{color:#0b6fa4;color:var(--accent);font-size:.85rem}
+.actions{display:flex;gap:10px;margin:20px 0 0}
+.btn{flex:1;text-align:center;background:#b83a6e;background:var(--pink2);color:#fff;text-decoration:none;font-weight:600;border-radius:11px;padding:12px}
+.btn.ghost{background:transparent;border:1px solid #e6dcf0;border:1px solid var(--line);color:#241a33;color:var(--text)}
+.btn:hover{filter:brightness(1.12)}
+footer{text-align:center;color:#6b5d82;color:var(--muted);margin-top:36px;font-size:.92rem}
+footer a{color:#d14d82;color:var(--pink)}
 </style>
 </head>
 <body>
+<div class="wrap">
+<a class="back" href="../">&larr; mqii-cydia</a>
+<header>
+<h1>Luz<span class="pink">Board</span></h1>
+<p class="meta"><span class="badge">iOS 6</span><span class="badge ghost">Tweaks</span><span class="ver">versão 1.0</span></p>
+</header>
 <div class="card">
-<h1>LuzBoard</h1>
-<p class="sub">Versão 1.0 · iOS 6 · temas completos para iPod touch 4 (256 MB)</p>
-<p>Temas completos estilo DreamBoard que mudam a tela inicial inteira, com arte
-nossa fiel a cada sistema (sem arquivos da Samsung, Google ou Apple e sem
-código do DreamBoard):</p>
+<p>Temas completos estilo DreamBoard que mudam a tela inicial inteira, com arte nossa fiel a cada sistema (sem arquivos da Samsung, Google ou Apple e sem código do DreamBoard).</p>
 <ul>
-<li><b class="v">OneUI 7</b> — relógio grande, ícones squircle, dock translúcido
-e gaveta clara com busca.</li>
-<li><b class="c">AOSP</b> — At a Glance, relógio redondo Material You, ícones
-circulares e gaveta escura com busca.</li>
-<li><b class="v">iOS 18</b> — widgets de relógio e calendário, Buscar e dock
-translúcido.</li>
-<li>Grade e dock com os <b>apps reais do teu aparelho</b>; tocar abre o app,
-Home volta pro tema.</li>
-<li>Instala <b>desligado</b>: aplica pelo app LuzBoard depois de reiniciar uma
-vez. Desliga em Ajustes &gt; LuzBoard ou no “Voltar ao original” da gaveta.</li>
-<li>Leve: sem rede, sem blur em tempo real, relógio 1x por minuto. Qualquer
-erro mantém a SpringBoard original intacta.</li>
+<li><b>OneUI 7:</b> relógio grande, ícones squircle, dock translúcido e gaveta clara com busca.</li>
+<li><b>AOSP:</b> At a Glance, relógio redondo Material You, ícones circulares e gaveta escura com busca.</li>
+<li><b>iOS 18:</b> widgets de relógio e calendário, Buscar e dock translúcido.</li>
+<li><b>Apps reais:</b> grade e dock com os apps do teu aparelho; tocar abre o app, Home volta pro tema.</li>
+<li><b>Instala desligado:</b> aplica pelo app LuzBoard depois de reiniciar uma vez; desliga em Ajustes &gt; LuzBoard ou no “Voltar ao original” da gaveta.</li>
+<li><b>Leve:</b> sem rede, sem blur em tempo real, relógio 1x por minuto.</li>
 </ul>
+<p class="pid"><code>dev.mqii.luzboard</code></p>
+<div class="actions">
+<a class="btn" href="../debs/dev.mqii.luzboard_1.0_iphoneos-arm.deb">Baixar .deb</a>
+<a class="btn ghost" href="../">Voltar ao repo</a>
+</div>
 </div>
 <div class="card warn">
-<p><b>Resgate:</b> se a tela inicial travar, desligue e ligue segurando
-<b>Volume+</b> até a tela inicial (Safe Mode desliga o LuzBoard) e remova no
-Cydia. O tema nunca altera arquivos do sistema nem o layout original.</p>
+<h2>Avisos honestos</h2>
+<p>PERIGO CONHECIDO: a 1.0 já crashou um iPod touch 4 real pra tela da maçã ao abrir — instala sabendo, por último e com resgate à mão. Resgate: desligue e ligue segurando Volume+ até a tela inicial (Safe Mode desliga o LuzBoard) e remova no Cydia. O tema nunca altera arquivos do sistema nem o layout original.</p>
 </div>
-<div class="card">
-<p class="sub">Feito por mqii e Muse AI · <a href="../">repo mqii-cydia</a></p>
+<footer>Feito por mqii e Muse AI · <a href="../">repo mqii-cydia</a></footer>
 </div>
 </body>
 </html>

@@ -41,6 +41,9 @@ MAP = {
             ("ios6-vivo/drive-skeuo/emu-conta.png", REAL)],
  "correionativo6": [("ios6-vivo/mail-nativo/emu-shots/mail6-status2.png", REAL+" — app guia"),
             ("ios6-vivo/mail-nativo/previews/guia-inicio.png", PREV)],
+ "luzcrunch": [("luzcrunch/emu-shots/luzcrunch-assistir.png", REAL),
+            ("luzcrunch/previews/01-assistir-320x480.png", PREV),
+            ("luzcrunch/previews/02-episodio-player-320x480.png", PREV)],
  "luzbackup": [("luzbackup/emu-shots/luzbackup-apos-backup4.png", REAL),
             ("luzbackup/previews/1-principal.png", PREV)],
 }

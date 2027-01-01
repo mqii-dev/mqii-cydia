@@ -108,6 +108,9 @@ PKGS = [
   "⚠️ NÃO TESTADO AINDA no aparelho real: gate 2x + backup real criado no emulador. Senhas/tokens nunca entram; arquivo não criptografado. Restaurar confere hash de tudo, confirma e guarda backup do estado atual antes. Exportar/importar só rede local, por ação tua."),
 
 
+("LuzCrunch","0.2.0","dev.mqii.luzcrunch","luzcrunch","iOS 6.1.6","Entertainment",
+  "Assista episódios oficiais gratuitos de anime no iOS 6 (Crunchyroll Brasil, Anime Sato, Muse Asia, Ani-One Asia) com legenda oficial quando houver, mais catálogo/busca AniList e tua lista local. Sem login, sem senha e sem download.",
+  "⚠️ NÃO TESTADO AINDA no aparelho real: gate 2x + aberto/navegado no emulador; reprodução real só o iPod prova. Catálogo pago não toca (DRM) e não há login. Canais da Ásia podem barrar por região no Brasil."),
 ]
 
 def data_uri(icon):
@@ -115,7 +118,7 @@ def data_uri(icon):
     return "data:image/png;base64,"+"".join(raw.split())
 
 def nao_testado(pid):
-    return pid.endswith((".ipad",".ios7",".ios10",".ios5",".universal89")) or pid in ("dev.mqii.faxina","dev.mqii.fotosskeuo","prototipo.drive.ios6","dev.mqii.correionativo6","dev.mqii.luzbackup")
+    return pid.endswith((".ipad",".ios7",".ios10",".ios5",".universal89")) or pid in ("dev.mqii.faxina","dev.mqii.fotosskeuo","prototipo.drive.ios6","dev.mqii.correionativo6","dev.mqii.luzbackup","dev.mqii.luzcrunch")
 cards_ok = ""; cards_nt = ""
 for name, ver, pid, icon, ios, section, desc, warn in PKGS:
     device = ("iPhone 4 · iOS 7.1.2 · 512 MB" if pid.endswith(".ios7") else

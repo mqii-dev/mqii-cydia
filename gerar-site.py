@@ -111,6 +111,9 @@ PKGS = [
 ("LuzCrunch","0.2.1","dev.mqii.luzcrunch","luzcrunch","iOS 6.1.6","Entertainment",
   "Assista episódios oficiais gratuitos de anime no iOS 6 (Crunchyroll Brasil, Anime Sato, Muse Asia, Ani-One Asia) com legenda oficial quando houver, mais catálogo/busca AniList e tua lista local. Sem login, sem senha e sem download.",
   "⚠️ NÃO TESTADO AINDA no aparelho real: gate 2x + aberto/navegado no emulador; reprodução real só o iPod prova. Catálogo pago não toca (DRM) e não há login. Canais da Ásia podem barrar por região no Brasil."),
+("LuzMeiaTela","0.1.0","dev.mqii.luzmeiatela","luzmeiatela","iOS 8.4.1 \u00b7 9.3.5","Tweaks",
+  "Pro iPad com so a metade de baixo do touch funcionando: encolhe a tela toda (SpringBoard e apps) pra metade inferior e deixa a metade de cima preta. So em pe, retrato normal. Desligado por padrao: instala inerte, liga em Ajustes > LuzMeiaTela.",
+  "\u26a0\ufe0f NAO TESTADO AINDA em aparelho real (gate duplo aprovado, sem emulador de iPad). Seguranca: anti-loop (3 arranques sem 45s estavel = desliga sozinho), kill-switch e resgate segurando Volume+ (Safe Mode). Deitado volta ao normal; imagem achatada na vertical; preto e pixel preto, backlight nao apaga por metade."),
 ]
 
 def data_uri(icon):
@@ -118,7 +121,7 @@ def data_uri(icon):
     return "data:image/png;base64,"+"".join(raw.split())
 
 def nao_testado(pid):
-    return pid.endswith((".ipad",".ios7",".ios10",".ios5",".universal89")) or pid in ("dev.mqii.faxina","dev.mqii.fotosskeuo","prototipo.drive.ios6","dev.mqii.correionativo6","dev.mqii.luzbackup","dev.mqii.luzcrunch")
+    return pid.endswith((".ipad",".ios7",".ios10",".ios5",".universal89")) or pid in ("dev.mqii.faxina","dev.mqii.fotosskeuo","prototipo.drive.ios6","dev.mqii.correionativo6","dev.mqii.luzbackup","dev.mqii.luzcrunch","dev.mqii.luzmeiatela")
 cards_ok = ""; cards_nt = ""
 for name, ver, pid, icon, ios, section, desc, warn in PKGS:
     device = ("iPhone 4 · iOS 7.1.2 · 512 MB" if pid.endswith(".ios7") else
@@ -126,7 +129,7 @@ for name, ver, pid, icon, ios, section, desc, warn in PKGS:
               "iPod touch 3 / iPad 1 · iOS 5.1.1 · 256 MB" if pid.endswith(".ios5") else
               "Universal 8/9 · iPhone 4s · iPod touch 5 · iPad 2/mini 1 · 512 MB" if pid.endswith(".universal89") else
               "iPod/iPhone/iPad · 256+512 MB" if pid in ("dev.mqii.faxina","dev.mqii.fotosskeuo","prototipo.drive.ios6","dev.mqii.correionativo6","dev.mqii.luzbackup") else
-              "Só iPad · iPad mini 1 · 512 MB" if pid=="dev.mqii.luzmanga.ipad" else
+              "Só iPad · iPad mini 1 · 512 MB" if pid in ("dev.mqii.luzmanga.ipad","dev.mqii.luzmeiatela") else
               "Universal 8/9 · iPhone 4s · iPod touch 5 · iPad 2/mini 1 · 512 MB" if pid.endswith(".ipad") else
               "iPod touch 4 · 256 MB")
     selo_nt = ' <span class="badge nt">⚠️ NÃO TESTADO AINDA</span>' if nao_testado(pid) else ''

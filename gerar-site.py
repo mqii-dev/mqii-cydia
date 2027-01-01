@@ -108,7 +108,7 @@ PKGS = [
   "⚠️ NÃO TESTADO AINDA no aparelho real: gate 2x + backup real criado no emulador. Senhas/tokens nunca entram; arquivo não criptografado. Restaurar confere hash de tudo, confirma e guarda backup do estado atual antes. Exportar/importar só rede local, por ação tua."),
 
 
-("LuzCrunch","0.2.0","dev.mqii.luzcrunch","luzcrunch","iOS 6.1.6","Entertainment",
+("LuzCrunch","0.2.1","dev.mqii.luzcrunch","luzcrunch","iOS 6.1.6","Entertainment",
   "Assista episódios oficiais gratuitos de anime no iOS 6 (Crunchyroll Brasil, Anime Sato, Muse Asia, Ani-One Asia) com legenda oficial quando houver, mais catálogo/busca AniList e tua lista local. Sem login, sem senha e sem download.",
   "⚠️ NÃO TESTADO AINDA no aparelho real: gate 2x + aberto/navegado no emulador; reprodução real só o iPod prova. Catálogo pago não toca (DRM) e não há login. Canais da Ásia podem barrar por região no Brasil."),
 ]
